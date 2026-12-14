@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign-in complete</title>
+</head>
+<body style="font-family:sans-serif;max-width:600px;margin:40px auto;padding:0 16px">
+<h1>Sign-in complete</h1>
+<p id="msg">Copy this code into the app:</p>
+<textarea id="code" readonly rows="4" style="width:100%"></textarea>
+<p><button id="copy">Copy code</button></p>
+<script>
+var p = new URLSearchParams(location.search);
+var c = p.get("code");
+var e = p.get("error");
+if (c) { document.getElementById("code").value = c; }
+else { document.getElementById("msg").textContent = e ? "Sign-in failed: " + e : "No code found."; }
+document.getElementById("copy").onclick = function () {
+navigator.clipboard.writeText(document.getElementById("code").value);
+this.textContent = "Copied";
+};
+history.replaceState(null, "", location.pathname);
+</script>
+</body>
+</html>
